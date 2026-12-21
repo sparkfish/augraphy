@@ -170,6 +170,7 @@ class AugraphyPipeline:
             output_masks = []
             output_keypoints = []
             output_bounding_boxes = []
+            has_annotations = False
             for i in range(batch_size):
                 # retrieve mask, keypoints, bounding boxes (if there's any)
                 mask, keypoints, bounding_boxes = None, None, None
@@ -207,7 +208,10 @@ class AugraphyPipeline:
                 output[i] = output_image.reshape(channels, height, width)
 
                 if (mask is not None) or (keypoints is not None) or (bounding_boxes is not None):
-                    output = [output, output_masks, output_keypoints, output_bounding_boxes]
+                    has_annotations = True
+
+            if has_annotations:
+                output = [output, output_masks, output_keypoints, output_bounding_boxes]
 
         # single image
         else:
